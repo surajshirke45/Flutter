@@ -21,6 +21,14 @@ class _PlayersAppState extends State<PlayersApp> {
     "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jasprit_Bumrah_in_PMO_New_Delhi.jpg/220px-Jasprit_Bumrah_in_PMO_New_Delhi.jpg",
   ];
 
+  List<String> playernameList = <String>[
+    "Rohit Sharma",
+    "SuryaKumar Yadav",
+    "Hardik Pandya",
+    "MS Dhoni",
+    "Jasprit Bumrah"
+  ];
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -35,9 +43,28 @@ class _PlayersAppState extends State<PlayersApp> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
+              const Text(
+                "TEAM INDIA ",
+                style: TextStyle(
+                  fontSize: 30.0,
+                  color: Colors.blue,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
               Image.network(
                 playerList[_counter],
                 height: 300,
+              ),
+              Text(
+                playernameList[_counter],
+                style: const TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.black,
+                ),
               ),
             ],
           ),
@@ -53,7 +80,7 @@ class _PlayersAppState extends State<PlayersApp> {
             setState(() {});
           },
           tooltip: 'Increment',
-          child: const Icon(Icons.add),
+          child: const Icon(Icons.navigate_next),
         ),
       ),
     );
