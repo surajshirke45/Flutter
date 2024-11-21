@@ -12,7 +12,7 @@ class NewsTopBarState extends State<NewsTopbar> {
     "All",
     "Events",
     "Articles",
-    "Survey/Polls",
+    "Survey/poll",
     "Competition"
   ];
   int _selectedIndex = 0;
@@ -48,8 +48,7 @@ class NewsTopBarState extends State<NewsTopbar> {
                 boxShadow: isSelected
                     ? [
                         BoxShadow(
-                          color:
-                              Theme.of(context).primaryColor.withOpacity(0.2),
+                          color: Theme.of(context).primaryColor.withOpacity(0.2),
                           blurRadius: 10,
                           offset: Offset(0, 4),
                         ),
