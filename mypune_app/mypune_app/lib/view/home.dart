@@ -134,7 +134,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    // var newsTopBarState = NewsTopBarState();
+ 
     return Scaffold(
       key: _scaffoldKey,
       drawer: Mydrawer(email: '', loginTime: loginTime),

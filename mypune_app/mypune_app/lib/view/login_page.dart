@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mypune_app/controller/shared_preference.dart';
+import 'package:mypune_app/view/employee_signup.dart';
 import 'package:mypune_app/view/home.dart';
 import 'package:mypune_app/view/signup_page.dart';
 import 'package:mypune_app/view/snackbar.dart';
@@ -261,13 +263,26 @@ class _LoginScreenState extends State {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () {
+                        onTap: () async {
+                          String? source = await SessionData.getSource();
+                          if (source == 'citizen') {
                           Navigator.push(
+                            // ignore: use_build_context_synchronously
                             context,
                             MaterialPageRoute(
-                                builder: (context) => const SignUpScreen()),
+                                builder: (context) =>
+                                    const SignUpScreen()),
                           );
-                        },
+                          }else if (source == 'employee'){
+                            Navigator.push(
+                            // ignore: use_build_context_synchronously
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    const EmployeeSignUpScreen()),
+                          ); 
+                          } 
+                          },
                         child: Center(
                           child: Text(
                             "Signup",
@@ -282,34 +297,6 @@ class _LoginScreenState extends State {
                       const SizedBox(
                         height: 40,
                       ),
-                      // Row(
-                      //   children: [
-                      //     Container(
-                      //       width: 160,
-                      //       height: 1,
-                      //       color: Colors.black,
-                      //     ),
-                      //     const SizedBox(
-                      //       width: 12,
-                      //     ),
-                      //     Text(
-                      //       "or",
-                      //       style: GoogleFonts.quicksand(
-                      //           fontSize: 22,
-                      //           fontWeight: FontWeight.w600,
-                      //           color: Colors.black),
-                      //     ),
-                      //     const SizedBox(
-                      //       width: 12,
-                      //     ),
-                      //     Container(
-                      //       width: 160,
-                      //       height: 1,
-                      //       color: Colors.black,
-                      //     ),
-                      //   ],
-                      // ),
-
                       Row(
                         children: [
                           Expanded(
@@ -340,7 +327,6 @@ class _LoginScreenState extends State {
                           ),
                         ],
                       ),
-
                       const SizedBox(
                         height: 40,
                       ),
@@ -396,7 +382,7 @@ class _LoginScreenState extends State {
                               Image.asset(
                                 "assets/images/google-logo.png",
 
-                                //fit: BoxFit.cover,
+                                
                               ),
                               const SizedBox(
                                 width: 10,
@@ -431,7 +417,7 @@ class _LoginScreenState extends State {
                             children: [
                               Image.asset(
                                 "assets/images/apple.png",
-                                //fit: BoxFit.cover,
+                                
                               ),
                               const SizedBox(
                                 width: 10,

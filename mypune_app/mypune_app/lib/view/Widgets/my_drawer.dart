@@ -3,9 +3,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mypune_app/controller/shared_preference.dart';
 import 'package:mypune_app/view/edit_profile.dart';
 import 'package:mypune_app/view/first_page.dart';
-//import 'package:mypune_app/view/login_page.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -75,11 +76,7 @@ class _MydrawerState extends State<Mydrawer> {
       width: MediaQuery.of(context).size.width * 0.7,
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Colors.lightBlue[100]!, Colors.lightBlue[50]!],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
+          color: Colors.white,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,7 +86,7 @@ class _MydrawerState extends State<Mydrawer> {
               width: MediaQuery.of(context).size.width * 0.7,
               child: DrawerHeader(
                 decoration: BoxDecoration(
-                  color: Colors.lightBlue[100],
+                  color: Colors.white60,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,9 +198,12 @@ class _MydrawerState extends State<Mydrawer> {
                                 child: const Text("No"),
                               ),
                               TextButton(
-                                onPressed: () {
+                                onPressed: () async {
+                                  await SessionData.clearSessionData();
+                                  // ignore: use_build_context_synchronously
                                   Navigator.of(context).pop();
                                   Navigator.pushAndRemoveUntil(
+                                    // ignore: use_build_context_synchronously
                                     context,
                                     MaterialPageRoute(
                                         builder: (context) => MyPune()),

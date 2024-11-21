@@ -1,50 +1,23 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SessionData {
-  static bool isDark = false;
-  static bool? isAdmin;
-  static double? pending;
-  static double? resolved;
-  static double? resived;
+  static String? source; 
 
-  static Future<void> storeSessionData(
-      {bool? darkMode,
-      bool? isAdmin,
-      double? pending,
-      double? resolved,
-      double? recived}) async {
+ 
+  static Future<void> storeSource(String sourceValue) async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-
-    //set Data
-
-    if (darkMode != null) {
-      await sharedPreferences.setBool("darkMode", darkMode);
-    }
-
-    if (isAdmin != null) {
-      await sharedPreferences.setBool("isAdmin", isAdmin);
-    }
-
-    if (pending != null) {
-      await sharedPreferences.setDouble("pending", pending);
-    }
-
-    if (recived != null) {
-      await sharedPreferences.setDouble("recived", recived);
-    }
-
-    if (resolved != null) {
-      await sharedPreferences.setDouble("resolved", resolved);
-    }
+    await sharedPreferences.setString('source', sourceValue);
   }
 
-  static Future<void> getSessionData() async {
+  
+  static Future<String?> getSource() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getString('source');
+  }
 
-    isDark = sharedPreferences.getBool("darkMode") ?? false;
-    isAdmin = sharedPreferences.getBool("isAdmin") ?? false;
-    pending = sharedPreferences.getDouble("pending") ?? 0;
-    resolved = sharedPreferences.getDouble("resolved") ?? 0;
-    resived = sharedPreferences.getDouble("recived") ?? 0;
+  
+  static Future<void> clearSessionData() async {
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    await sharedPreferences.remove('source');
   }
 }

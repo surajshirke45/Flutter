@@ -31,7 +31,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // List of gender options
+   
     final List<String> genderOptions = ['Male', 'Female', 'Other'];
 
     void showGenderSelectionDialog() {
@@ -161,7 +161,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       TextField(
                         controller: passwordTextEditingController,
-                        obscureText: _showPassword, // For hiding password input
+                        obscureText: _showPassword, 
                         style:
                             const TextStyle(fontSize: 18, color: Colors.black),
                         decoration: InputDecoration(
@@ -278,7 +278,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                                   String userId = userCredential.user!.uid;
 
-                                  //usermodel instance
+                                  
                                   UserModel userModel = UserModel(
                                     id: userId,
                                     name: nameTextEditingController.text.trim(),
@@ -293,7 +293,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         genderTextEditingController.text.trim(),
                                   );
 
-                                  //storing in firestore
+                                 
 
                                   await FirebaseFirestore.instance
                                       .collection('users')
