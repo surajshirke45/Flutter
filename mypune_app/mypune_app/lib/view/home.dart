@@ -1,5 +1,3 @@
-
-
 import "dart:async";
 
 import "package:cloud_firestore/cloud_firestore.dart";
@@ -11,6 +9,7 @@ import "package:mypune_app/view/Widgets/custom_nav_bar.dart";
 import "package:mypune_app/view/Widgets/my_drawer.dart";
 import "package:mypune_app/view/forum.dart";
 import "package:mypune_app/view/services.dart";
+
 import 'Widgets/news_topbar.dart';
 
 void main() async {
@@ -120,7 +119,10 @@ class _HomePageState extends State<HomePage> {
   Future<String> getNAME() async {
     User? user = FirebaseAuth.instance.currentUser;
     if (user != null) {
-      DocumentSnapshot doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+      DocumentSnapshot doc = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .get();
       if (doc.exists) {
         return doc['name'];
       }
@@ -132,7 +134,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-   // var newsTopBarState = NewsTopBarState();
+    // var newsTopBarState = NewsTopBarState();
     return Scaffold(
       key: _scaffoldKey,
       drawer: Mydrawer(email: '', loginTime: loginTime),
@@ -168,7 +170,8 @@ class _HomePageState extends State<HomePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 25),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 25),
                     child: Row(
                       children: [
                         GestureDetector(
@@ -179,7 +182,8 @@ class _HomePageState extends State<HomePage> {
                             width: 45,
                             height: 45,
                             decoration: BoxDecoration(
-                              border: Border.all(width: 1.5, color: Colors.white),
+                              border:
+                                  Border.all(width: 1.5, color: Colors.white),
                               shape: BoxShape.circle,
                               image: const DecorationImage(
                                 image: AssetImage("assets/images/profile.jpg"),
@@ -221,7 +225,8 @@ class _HomePageState extends State<HomePage> {
                   ),
                   FutureBuilder<String>(
                     future: getNAME(),
-                    builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+                    builder:
+                        (BuildContext context, AsyncSnapshot<String> snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return CircularProgressIndicator(
                           color: Colors.white,
@@ -352,8 +357,6 @@ class _HomePageState extends State<HomePage> {
                   const SizedBox(
                     height: 10,
                   ),
-  
-
                   NewsTopbar(),
                   const SizedBox(
                     height: 10,
@@ -366,7 +369,8 @@ class _HomePageState extends State<HomePage> {
                             Column(
                               children: [
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
                                   children: [
                                     Container(
                                       height: 300,
