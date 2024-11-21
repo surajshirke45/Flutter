@@ -1,0 +1,53 @@
+name: mypune
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.4.4 <4.0.0'
+
+dependencies:
+  curved_navigation_bar: ^1.0.6
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/pune.jpg
+    - assets/images/7179063.jpg
+    - assets/images/log.png
+    - assets/images/complaint.png
+    - assets/images/mscb.jpg
+    - assets/images/propertytax.png
+    - assets/images/election.png
+    - assets/images/dbt.png
+    - assets/images/birth.png
+    - assets/images/alco.png
+    - assets/images/deathc.png
+    - assets/images/financial.png
+    - assets/images/hawker.png
+    - assets/images/marriage.png
+    - assets/images/ngo.png
+    - assets/images/pet.png
+    - assets/images/water.png
+    - assets/images/epfo.png
+    - assets/images/adhar.png
+    - assets/images/traffic.png
+    - assets/images/payment.png
+    - assets/images/meter-checker.png
+    - assets/images/transformer.png
+    - assets/images/thief.png
+    - assets/images/save-energy.png
+    - assets/images/helpline.png
+    - assets/images/feedback.png
+    
+
+  
