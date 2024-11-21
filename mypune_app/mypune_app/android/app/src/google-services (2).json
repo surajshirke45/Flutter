@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "300981708850",
+    "project_id": "mypuneapp",
+    "storage_bucket": "mypuneapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:300981708850:android:ff6c94af0dd659b696f42b",
+        "android_client_info": {
+          "package_name": "com.company.mypune_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjpYptWkLYbm1BiImYCmWLzIaR5_WQ500"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

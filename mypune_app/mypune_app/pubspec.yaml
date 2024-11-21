@@ -1,0 +1,31 @@
+name: mypune_app
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.4.4 <4.0.0'
+
+dependencies:
+  curved_navigation_bar: ^1.0.6
+  cloud_firestore: ^5.5.0
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  image_picker: ^1.1.2
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  intl: ^0.19.0
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+
