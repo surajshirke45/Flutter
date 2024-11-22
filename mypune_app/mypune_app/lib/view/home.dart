@@ -116,7 +116,7 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  Future<String> getNAME() async {
+  Future<Map<String, String>> getNAME() async {
     User? user = FirebaseAuth.instance.currentUser;
     if (user != null) {
       DocumentSnapshot doc = await FirebaseFirestore.instance
@@ -124,17 +124,19 @@ class _HomePageState extends State<HomePage> {
           .doc(user.uid)
           .get();
       if (doc.exists) {
-        return doc['name'];
+        return {
+          'name': doc['name'],
+          'profilePic': doc['profilePic'],
+        };
       }
     }
-    return 'User  ';
+    return {'name': 'User ', 'profilePic': 'no pic'};
   }
 
   int newsFeedIndex = 1;
 
   @override
   Widget build(BuildContext context) {
- 
     return Scaffold(
       key: _scaffoldKey,
       drawer: Mydrawer(email: '', loginTime: loginTime),
@@ -178,18 +180,48 @@ class _HomePageState extends State<HomePage> {
                           onTap: () {
                             _scaffoldKey.currentState?.openDrawer();
                           },
-                          child: Container(
-                            width: 45,
-                            height: 45,
-                            decoration: BoxDecoration(
-                              border:
-                                  Border.all(width: 1.5, color: Colors.white),
-                              shape: BoxShape.circle,
-                              image: const DecorationImage(
-                                image: AssetImage("assets/images/profile.jpg"),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
+                          child: FutureBuilder<Map<String, String>>(
+                            future: getNAME(),
+                            builder: (BuildContext context,
+                                AsyncSnapshot<Map<String, String>> snapshot) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return const CircularProgressIndicator(
+                                    color: Colors.white);
+                              } else if (snapshot.hasError) {
+                                return const Text('Error loading data',
+                                    style: TextStyle(color: Colors.white));
+                              } else if (snapshot.hasData &&
+                                  snapshot.data != null) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    _scaffoldKey.currentState?.openDrawer();
+                                  },
+                                  child: Container(
+                                    width: 45,
+                                    height: 45,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                          width: 1.5, color: Colors.white),
+                                      shape: BoxShape.circle,
+                                      image: DecorationImage(
+                                        image: snapshot.data!['profilePic'] !=
+                                                null
+                                            ? NetworkImage(
+                                                snapshot.data!['profilePic']!)
+                                            : const AssetImage(
+                                                    "assets/images/profile.jpg")
+                                                as ImageProvider,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              } else {
+                                return const Text('No data available',
+                                    style: TextStyle(color: Colors.white));
+                              }
+                            },
                           ),
                         ),
                         const SizedBox(
@@ -223,10 +255,10 @@ class _HomePageState extends State<HomePage> {
                   const SizedBox(
                     height: 30,
                   ),
-                  FutureBuilder<String>(
+                  FutureBuilder<Map<String, String>>(
                     future: getNAME(),
-                    builder:
-                        (BuildContext context, AsyncSnapshot<String> snapshot) {
+                    builder: (BuildContext context,
+                        AsyncSnapshot<Map<String, String>> snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return CircularProgressIndicator(
                           color: Colors.white,
@@ -248,7 +280,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                               ),
                               Text(
-                                snapshot.data!,
+                                snapshot.data!['name'] ?? 'User',
                                 style: GoogleFonts.quicksand(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w900,

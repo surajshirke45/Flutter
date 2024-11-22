@@ -35,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _scrollController = ScrollController();
 
-    Future.delayed(const Duration(seconds: 10), () {
+    Future.delayed(const Duration(seconds: 5), () {
       // ignore: use_build_context_synchronously
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (context) => const MyPune()),

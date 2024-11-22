@@ -40,20 +40,13 @@ class _SubmitMeterReadingState extends State<SubmitMeterReading> {
   void _submitMeterReading() {
     final consumerNumber = consumerNumberController.text.trim();
     if (consumerNumber.isEmpty || _selectedImage == null) {
-      // ScaffoldMessenger.of(context).show(
-      //    CustomSnackbar.show(){
-
-      //   }
-      //   // const SnackBar(
-      //   //     content: Text("Please enter all details and attach an image.")),
-      // );
+  
       CustomSnackbar.show(
           context: context,
           message: "Please Enter Valid details and upload image");
       return;
     }
-    // Submit the consumer number and image for processing
-    // You can add your logic here (e.g., uploading the data to a server).
+   
     CustomSnackbar.show(
         context: context, message: "Meter Reading Submitted Successfully!");
   }

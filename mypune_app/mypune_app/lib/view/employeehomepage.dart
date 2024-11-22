@@ -8,7 +8,8 @@ import "package:google_fonts/google_fonts.dart";
 import "package:mypune_app/view/Widgets/custom_nav_bar.dart";
 import "package:mypune_app/view/Widgets/employee_drawer.dart";
 import "package:mypune_app/view/forum.dart";
-import "package:mypune_app/view/services.dart";
+import "package:mypune_app/view/manageservices.dart";
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,7 +57,7 @@ class _EmployeeHomePageState extends State<EmployeeHomePage> {
     if (index == 1) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const Services()),
+        MaterialPageRoute(builder: (context) => const ManageService()),
       );
     } else {
       Navigator.pushReplacement(

@@ -37,7 +37,8 @@ class Mydrawer extends StatefulWidget {
 class _MydrawerState extends State<Mydrawer> {
   String userName = 'User ';
   String userMobile = 'Not Available';
- 
+  String profilePic = 'no pic';
+
   @override
   void initState() {
     super.initState();
@@ -49,6 +50,7 @@ class _MydrawerState extends State<Mydrawer> {
     setState(() {
       userName = details['name'] ?? 'User ';
       userMobile = details['mobile'] ?? 'Not Available';
+      profilePic = details['profilePic'] ?? 'No Pic';
     });
   }
 
@@ -63,10 +65,11 @@ class _MydrawerState extends State<Mydrawer> {
         return {
           'name': doc['name'],
           'mobile': doc['mobile'],
+          'profilePic': doc['profilePic'],
         };
       }
     }
-    return {'name': 'User ', 'mobile': 'Not Available'};
+    return {'name': 'User ', 'mobile': 'Not Available', 'profilePic': 'no pic'};
   }
 
   @override
@@ -94,10 +97,10 @@ class _MydrawerState extends State<Mydrawer> {
                     Container(
                       height: 75,
                       width: 75,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         image: DecorationImage(
-                          image: AssetImage("assets/images/profile.jpg"),
+                          image: NetworkImage(profilePic),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -123,7 +126,6 @@ class _MydrawerState extends State<Mydrawer> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
-                           
                           ],
                         ),
                         const SizedBox(

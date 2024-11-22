@@ -7,6 +7,7 @@ class UserModel {
   String mobile;
   String dateOfBirth;
   String gender;
+  final String? profilePic;
 
   UserModel({
     required this.id,
@@ -15,6 +16,7 @@ class UserModel {
     required this.mobile,
     required this.dateOfBirth,
     required this.gender,
+    this.profilePic,
   });
 
   Map<String, dynamic> toMap() {
@@ -28,7 +30,7 @@ class UserModel {
     };
   }
 
-  factory UserModel.fromMap( Map<String, dynamic> map) {
+  factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       id: map['id'],
       name: map['name'],
@@ -36,6 +38,20 @@ class UserModel {
       mobile: map['mobile'],
       dateOfBirth: map['dateOfBirth'],
       gender: map['gender'],
+      profilePic: map['profilePic'],
+    );
+  }
+  UserModel copyWith({
+    String? profilePic,
+  }) {
+    return UserModel(
+      id: id,
+      name: name,
+      email: email,
+      mobile: mobile,
+      dateOfBirth: dateOfBirth,
+      gender: gender,
+      profilePic: profilePic ?? this.profilePic,
     );
   }
 }

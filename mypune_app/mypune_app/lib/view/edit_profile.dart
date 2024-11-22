@@ -1,10 +1,20 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mypune_app/model/user_modal.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  runApp(const EditProfile());
+}
 
 class EditProfile extends StatefulWidget {
   const EditProfile({super.key});
@@ -16,6 +26,43 @@ class EditProfile extends StatefulWidget {
 class _EditProfileState extends State<EditProfile> {
   UserModel? userModel;
   bool isLoading = true;
+  String? userDocumentId;
+
+  final ImagePicker _imagePicker = ImagePicker();
+  XFile? _selectedFile;
+
+  Future<void> uploadImage({required String fileName}) async {
+    log("Add Image to firebase");
+
+    await FirebaseStorage.instance.ref().child(fileName).putFile(
+          File(_selectedFile!.path),
+        );
+    log("upload image");
+  }
+
+  Future<String> downloadImageURL({required String fileName}) async {
+    log("GET URL TO FIREBASE");
+    String url =
+        await FirebaseStorage.instance.ref().child(fileName).getDownloadURL();
+    log("UPLOADED URL : $url");
+    return url;
+  }
+
+  void addDataToFirebase({required String url}) {
+    log("upload data to cloud");
+
+    Map<String, dynamic> data = {
+      'profilePic': url,
+    };
+    if (userDocumentId != null) {
+      FirebaseFirestore.instance
+          .collection("users")
+          .doc(userDocumentId)
+          .set(data, SetOptions(merge: true));
+    } else {
+      log("User document ID is null,cannot add data");
+    }
+  }
 
   @override
   void initState() {
@@ -36,13 +83,15 @@ class _EditProfileState extends State<EditProfile> {
         if (data is Map<String, dynamic>) {
           setState(() {
             userModel = UserModel.fromMap({
-              'id': userDoc.id, // Document ID
+              'id': userDoc.id,
               'name': data['name'] ?? '',
               'email': data['email'] ?? '',
               'mobile': data['mobile'] ?? '',
               'dateOfBirth': data['dateOfBirth'] ?? '',
               'gender': data['gender'] ?? '',
+              'profilePic': data['profilePic'] ?? '',
             });
+            userDocumentId = userDoc.id;
             isLoading = false;
           });
         } else {
@@ -52,7 +101,7 @@ class _EditProfileState extends State<EditProfile> {
         setState(() {
           isLoading = false;
         });
-      //print("User document does not exist.");
+
         log("User document does not exist.");
       }
     } catch (e) {
@@ -93,10 +142,70 @@ class _EditProfileState extends State<EditProfile> {
                     child: Column(children: [
                     const SizedBox(height: 20),
                     Center(
-                      child: CircleAvatar(
-                        radius: 60,
-                        backgroundImage:
-                            AssetImage("assets/images/profile.jpg"),
+                      child: GestureDetector(
+                        onTap: () async {
+                          _selectedFile = await _imagePicker.pickImage(
+                              source: ImageSource.gallery);
+                          if (_selectedFile != null) {
+                            log("File = ${_selectedFile!.path}");
+                            setState(() {});
+                          }
+                        },
+                        // child: CircleAvatar(
+                        //   radius: 60,
+                        //   child: (_selectedFile == null)
+                        //       ? Image.asset("assets/images/profile.jpg")
+                        //       : Image.file(
+                        //           File(_selectedFile!.path),
+                        //           fit: BoxFit.cover,
+                        //         ),
+                        // ),
+                        child: CircleAvatar(
+                          radius: 60,
+                          backgroundImage: (_selectedFile != null)
+                              ? FileImage(File(_selectedFile!.path))
+                              : (userModel?.profilePic != null &&
+                                          userModel!.profilePic!.isNotEmpty
+                                      ? NetworkImage(userModel!.profilePic!)
+                                      : AssetImage("assets/images/profile.jpg"))
+                                  as ImageProvider,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    GestureDetector(
+                      onTap: () async {
+                        if (_selectedFile != null) {
+                          String fileName =
+                              _selectedFile!.name + DateTime.now().toString();
+                          await uploadImage(fileName: fileName);
+                          String url =
+                              await downloadImageURL(fileName: fileName);
+                          addDataToFirebase(url: url);
+                          // await getDataFromFirebase();
+                          setState(() {
+                            userModel = userModel?.copyWith(profilePic: url);
+                          });
+                        } else {
+                          log("No Image Selected");
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.amber,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10),
+                        child: Text(
+                          "Add Pic",
+                          style: GoogleFonts.quicksand(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 15),
@@ -191,8 +300,6 @@ class _EditProfileState extends State<EditProfile> {
                                   ),
                                 ),
                                 const SizedBox(height: 20),
-
-                                // Notification Options
                                 _buildNotificationOption("Email ID", true),
                                 const SizedBox(height: 10),
                                 _buildNotificationOption("SMS", true),
