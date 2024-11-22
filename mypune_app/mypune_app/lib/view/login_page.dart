@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mypune_app/controller/shared_preference.dart';
 import 'package:mypune_app/view/employee_signup.dart';
+import 'package:mypune_app/view/employeehomepage.dart';
 import 'package:mypune_app/view/home.dart';
 import 'package:mypune_app/view/signup_page.dart';
 import 'package:mypune_app/view/snackbar.dart';
@@ -196,39 +197,80 @@ class _LoginScreenState extends State {
                       ),
                       GestureDetector(
                         onTap: () async {
-                          if (emailTextEditingController.text
-                                  .trim()
-                                  .isNotEmpty &&
-                              passwordTextEditingController.text
-                                  .trim()
-                                  .isNotEmpty) {
-                            try {
-                              UserCredential userCredential =
-                                  await _firebaseAuth
-                                      .signInWithEmailAndPassword(
-                                email: emailTextEditingController.text,
-                                password: passwordTextEditingController.text,
-                              );
-                              log("User : UserCredentials:${userCredential.user!.email}");
-                              DateTime loginTime = DateTime.now();
-                              if (!context.mounted) return;
-                              Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(
-                                  builder: (context) {
-                                    return HomePage(
-                                        email: userCredential.user!.email!,
-                                        loginTime: loginTime);
-                                  },
-                                ),
-                              );
-                            } on FirebaseAuthException catch (error) {
-                              log("User : ERROR :${error.code}");
-                              log("User : ERROR :${error.message}");
-                              CustomSnackbar.show(
-                                message: error.code,
-                                context: context,
-                              );
+                          String? source = await SessionData.getSource();
+                          if (source == 'citizen') {
+                            if (emailTextEditingController.text
+                                    .trim()
+                                    .isNotEmpty &&
+                                passwordTextEditingController.text
+                                    .trim()
+                                    .isNotEmpty) {
+                              try {
+                                UserCredential userCredential =
+                                    await _firebaseAuth
+                                        .signInWithEmailAndPassword(
+                                  email: emailTextEditingController.text,
+                                  password: passwordTextEditingController.text,
+                                );
+                                log("User : UserCredentials:${userCredential.user!.email}");
+                                DateTime loginTime = DateTime.now();
+                                if (!context.mounted) return;
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                    builder: (context) {
+                                      return HomePage(
+                                          email: userCredential.user!.email!,
+                                          loginTime: loginTime);
+                                    },
+                                  ),
+                                );
+                              } on FirebaseAuthException catch (error) {
+                                log("User : ERROR :${error.code}");
+                                log("User : ERROR :${error.message}");
+                                CustomSnackbar.show(
+                                  message: error.code,
+                                  // ignore: use_build_context_synchronously
+                                  context: context,
+                                );
+                              }
                             }
+                          }else if(source == 'employee'){ 
+                            if (emailTextEditingController.text
+                                    .trim()
+                                    .isNotEmpty &&
+                                passwordTextEditingController.text
+                                    .trim()
+                                    .isNotEmpty) {
+                              try {
+                                UserCredential employeeCredential =
+                                    await _firebaseAuth
+                                        .signInWithEmailAndPassword(
+                                  email: emailTextEditingController.text,
+                                  password: passwordTextEditingController.text,
+                                );
+                                log("User : UserCredentials:${employeeCredential.user!.email}");
+                                DateTime loginTime = DateTime.now();
+                                if (!context.mounted) return;
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                    builder: (context) {
+                                      return EmployeeHomePage(
+                                          email: employeeCredential.user!.email!,
+                                          loginTime: loginTime);
+                                    },
+                                  ),
+                                );
+                              } on FirebaseAuthException catch (error) {
+                                log("User : ERROR :${error.code}");
+                                log("User : ERROR :${error.message}");
+                                CustomSnackbar.show(
+                                  message: error.code,
+                                  // ignore: use_build_context_synchronously
+                                  context: context,
+                                );
+                              }
+                            }
+
                           }
                         },
                         child: Container(
@@ -266,23 +308,22 @@ class _LoginScreenState extends State {
                         onTap: () async {
                           String? source = await SessionData.getSource();
                           if (source == 'citizen') {
-                          Navigator.push(
-                            // ignore: use_build_context_synchronously
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    const SignUpScreen()),
-                          );
-                          }else if (source == 'employee'){
                             Navigator.push(
-                            // ignore: use_build_context_synchronously
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    const EmployeeSignUpScreen()),
-                          ); 
-                          } 
-                          },
+                              // ignore: use_build_context_synchronously
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => const SignUpScreen()),
+                            );
+                          } else if (source == 'employee') {
+                            Navigator.push(
+                              // ignore: use_build_context_synchronously
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const EmployeeSignUpScreen()),
+                            );
+                          }
+                        },
                         child: Center(
                           child: Text(
                             "Signup",
@@ -381,8 +422,6 @@ class _LoginScreenState extends State {
                             children: [
                               Image.asset(
                                 "assets/images/google-logo.png",
-
-                                
                               ),
                               const SizedBox(
                                 width: 10,
@@ -417,7 +456,6 @@ class _LoginScreenState extends State {
                             children: [
                               Image.asset(
                                 "assets/images/apple.png",
-                                
                               ),
                               const SizedBox(
                                 width: 10,

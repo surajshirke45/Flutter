@@ -7,7 +7,6 @@ import 'package:mypune_app/controller/shared_preference.dart';
 import 'package:mypune_app/view/edit_profile.dart';
 import 'package:mypune_app/view/first_page.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
@@ -38,7 +37,7 @@ class Mydrawer extends StatefulWidget {
 class _MydrawerState extends State<Mydrawer> {
   String userName = 'User ';
   String userMobile = 'Not Available';
-
+ 
   @override
   void initState() {
     super.initState();
@@ -124,6 +123,7 @@ class _MydrawerState extends State<Mydrawer> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
+                           
                           ],
                         ),
                         const SizedBox(

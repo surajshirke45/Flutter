@@ -53,12 +53,12 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white60,
+      backgroundColor: Colors.white70,
       body: Stack(
         children: [
           Container(
             decoration: BoxDecoration(
-              color: Colors.white54,
+              color: Colors.white70,
             ),
           ),
           AnimatedBuilder(
