@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class NewsTopbar extends StatefulWidget {
-  const NewsTopbar({super.key});
+  final Function(int) onTabSelected; // Pass selected index to parent
+
+  const NewsTopbar({required this.onTabSelected, super.key});
 
   @override
   NewsTopBarState createState() => NewsTopBarState();
@@ -21,7 +23,7 @@ class NewsTopBarState extends State<NewsTopbar> {
   Widget build(BuildContext context) {
     return Container(
       height: 70,
-      padding: EdgeInsets.symmetric(vertical: 10.0),
+      padding: const EdgeInsets.symmetric(vertical: 10.0),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: contents.length,
@@ -30,14 +32,15 @@ class NewsTopBarState extends State<NewsTopbar> {
           return GestureDetector(
             onTap: () {
               setState(() {
-                _selectedIndex = index;
+                _selectedIndex = index; // Update the selected tab locally
               });
+              widget.onTabSelected(index); // Notify parent of the selected tab
             },
             child: AnimatedContainer(
-              duration: Duration(milliseconds: 300),
+              duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
-              margin: EdgeInsets.symmetric(horizontal: 10.0),
-              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 8.0),
+              margin: const EdgeInsets.symmetric(horizontal: 10.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 8.0),
               decoration: BoxDecoration(
                 color: isSelected ? Colors.black : Colors.grey[300],
                 borderRadius: BorderRadius.circular(30.0),
@@ -45,25 +48,13 @@ class NewsTopBarState extends State<NewsTopbar> {
                   color: Colors.black,
                   width: 1.5,
                 ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                          color: Theme.of(context).primaryColor.withOpacity(0.2),
-                          blurRadius: 10,
-                          offset: Offset(0, 4),
-                        ),
-                      ]
-                    : [],
               ),
               child: Center(
                 child: Text(
                   contents[index],
                   style: TextStyle(
                     fontSize: 14.0,
-                    color: isSelected
-                        ? //Theme.of(context).primaryColor
-                        Colors.white
-                        : Colors.black,
+                    color: isSelected ? Colors.white : Colors.black,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

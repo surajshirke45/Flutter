@@ -9,6 +9,10 @@ import "package:mypune_app/view/Widgets/custom_nav_bar.dart";
 import "package:mypune_app/view/Widgets/my_drawer.dart";
 import "package:mypune_app/view/forum.dart";
 import "package:mypune_app/view/services.dart";
+import 'all_news.dart';
+import 'event.dart';
+import 'articles.dart';
+import 'polls.dart';
 
 import 'Widgets/news_topbar.dart';
 
@@ -41,6 +45,14 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  String currentView = "All";
+
+  void switchView(String view) {
+    setState(() {
+      currentView = view;
+    });
+  }
+
   int _currentIndex = 0;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -119,10 +131,7 @@ class _HomePageState extends State<HomePage> {
   Future<Map<String, String>> getNAME() async {
     User? user = FirebaseAuth.instance.currentUser;
     if (user != null) {
-      DocumentSnapshot doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(user.uid)
-          .get();
+      DocumentSnapshot doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
       if (doc.exists) {
         return {
           'name': doc['name'],
@@ -130,10 +139,14 @@ class _HomePageState extends State<HomePage> {
         };
       }
     }
-    return {'name': 'User ', 'profilePic': 'no pic'};
+    return {
+      'name': 'User ',
+      'profilePic': 'no pic'
+    };
   }
 
-  int newsFeedIndex = 1;
+  int pageIndex = 1;
+  int _selectedTabIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -172,8 +185,7 @@ class _HomePageState extends State<HomePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 25),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 25),
                     child: Row(
                       children: [
                         GestureDetector(
@@ -182,17 +194,12 @@ class _HomePageState extends State<HomePage> {
                           },
                           child: FutureBuilder<Map<String, String>>(
                             future: getNAME(),
-                            builder: (BuildContext context,
-                                AsyncSnapshot<Map<String, String>> snapshot) {
-                              if (snapshot.connectionState ==
-                                  ConnectionState.waiting) {
-                                return const CircularProgressIndicator(
-                                    color: Colors.white);
+                            builder: (BuildContext context, AsyncSnapshot<Map<String, String>> snapshot) {
+                              if (snapshot.connectionState == ConnectionState.waiting) {
+                                return const CircularProgressIndicator(color: Colors.white);
                               } else if (snapshot.hasError) {
-                                return const Text('Error loading data',
-                                    style: TextStyle(color: Colors.white));
-                              } else if (snapshot.hasData &&
-                                  snapshot.data != null) {
+                                return const Text('Error loading data', style: TextStyle(color: Colors.white));
+                              } else if (snapshot.hasData && snapshot.data != null) {
                                 return GestureDetector(
                                   onTap: () {
                                     _scaffoldKey.currentState?.openDrawer();
@@ -201,25 +208,17 @@ class _HomePageState extends State<HomePage> {
                                     width: 45,
                                     height: 45,
                                     decoration: BoxDecoration(
-                                      border: Border.all(
-                                          width: 1.5, color: Colors.white),
+                                      border: Border.all(width: 1.5, color: Colors.white),
                                       shape: BoxShape.circle,
                                       image: DecorationImage(
-                                        image: snapshot.data!['profilePic'] !=
-                                                null
-                                            ? NetworkImage(
-                                                snapshot.data!['profilePic']!)
-                                            : const AssetImage(
-                                                    "assets/images/profile.jpg")
-                                                as ImageProvider,
+                                        image: snapshot.data!['profilePic'] != null ? NetworkImage(snapshot.data!['profilePic']!) : const AssetImage("assets/images/profile.jpg") as ImageProvider,
                                         fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
                                 );
                               } else {
-                                return const Text('No data available',
-                                    style: TextStyle(color: Colors.white));
+                                return const Text('No data available', style: TextStyle(color: Colors.white));
                               }
                             },
                           ),
@@ -257,8 +256,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   FutureBuilder<Map<String, String>>(
                     future: getNAME(),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<Map<String, String>> snapshot) {
+                    builder: (BuildContext context, AsyncSnapshot<Map<String, String>> snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return CircularProgressIndicator(
                           color: Colors.white,
@@ -389,57 +387,18 @@ class _HomePageState extends State<HomePage> {
                   const SizedBox(
                     height: 10,
                   ),
-                  NewsTopbar(),
+                  NewsTopbar(
+                    onTabSelected: (index) {
+                      setState(() {
+                        _selectedTabIndex = index;
+                      });
+                    },
+                  ),
                   const SizedBox(
                     height: 10,
                   ),
                   Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          for (int i = 0; i < 4; i++)
-                            Column(
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    Container(
-                                      height: 300,
-                                      width: 150,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        image: const DecorationImage(
-                                          image: AssetImage(
-                                            "assets/images/art.jpg",
-                                          ),
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 300,
-                                      width: 150,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        image: const DecorationImage(
-                                          image: AssetImage(
-                                            "assets/images/pmc.jpg",
-                                          ),
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                              ],
-                            ),
-                        ],
-                      ),
-                    ),
+                    child: _getSelectedContent(),
                   ),
                 ],
               ),
@@ -452,5 +411,22 @@ class _HomePageState extends State<HomePage> {
         onTap: _onNavTap,
       ),
     );
+  }
+
+  Widget _getSelectedContent() {
+    switch (_selectedTabIndex) {
+      case 0: // "All" tab
+        return Center(child: Text("All Content"));
+      case 1: // "Events" tab
+        return Event(); // Event page widget
+      case 2: // "Articles" tab
+        return Center(child: Text("Articles"));
+      case 3: // "Survey/poll" tab
+        return PollPage(); // Poll page widget
+      case 4: // "Competition" tab
+        return Center(child: Text("Competitions"));
+      default:
+        return Center(child: Text("Unknown"));
+    }
   }
 }
