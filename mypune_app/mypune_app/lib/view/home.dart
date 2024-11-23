@@ -116,22 +116,47 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
+  // Future<Map<String, String>> getNAME() async {
+  //   User? user = FirebaseAuth.instance.currentUser;
+  //   if (user != null) {
+  //     DocumentSnapshot doc = await FirebaseFirestore.instance
+  //         .collection('users')
+  //         .doc(user.uid)
+  //         .get();
+  //     if (doc.exists) {
+  //       return {
+  //         'name': doc['name'],
+  //         'profilePic': doc['profilePic'],
+  //       };
+  //     }
+  //   }
+  //   return {'name': 'User ', 'profilePic': 'no pic'};
+  // }
+
   Future<Map<String, String>> getNAME() async {
-    User? user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
-      DocumentSnapshot doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(user.uid)
-          .get();
-      if (doc.exists) {
-        return {
-          'name': doc['name'],
-          'profilePic': doc['profilePic'],
-        };
-      }
+  User? user = FirebaseAuth.instance.currentUser;
+
+  if (user != null) {
+    DocumentSnapshot doc = await FirebaseFirestore.instance
+        .collection('users')
+        .doc(user.uid)
+        .get();
+
+    if (doc.exists) {
+      // Safely access data and provide fallback defaults if fields are missing
+      final data = doc.data() as Map<String, dynamic>?;
+
+      return {
+        'name': data?['name'] ?? 'User', // Default to 'User' if name is missing
+        'profilePic': data?['profilePic'] ?? 'assets/images/profile.jpg', // Default profile picture
+      };
     }
-    return {'name': 'User ', 'profilePic': 'no pic'};
   }
+
+  // Return default values if the user is null or document doesn't exist
+  return {'name': 'User', 'profilePic': 'assets/images/profile.jpg'};
+}
+
 
   int newsFeedIndex = 1;
 
@@ -209,8 +234,8 @@ class _HomePageState extends State<HomePage> {
                                                 null
                                             ? NetworkImage(
                                                 snapshot.data!['profilePic']!)
-                                            : const AssetImage(
-                                                    "assets/images/profile.jpg")
+                                            : const NetworkImage(
+                                                    "https://www.pngall.com/wp-content/uploads/5/User-Profile-PNG-Download-Image.png")
                                                 as ImageProvider,
                                         fit: BoxFit.cover,
                                       ),
