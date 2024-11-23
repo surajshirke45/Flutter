@@ -18,13 +18,11 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State {
-  final TextEditingController emailTextEditingController =
-      TextEditingController();
-  final TextEditingController passwordTextEditingController =
-      TextEditingController();
+  final TextEditingController emailTextEditingController = TextEditingController();
+  final TextEditingController passwordTextEditingController = TextEditingController();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
-  bool _showPassword = false;
+  bool _showPassword = true;
   void _resetPassword(String email) async {
     try {
       await _firebaseAuth.sendPasswordResetEmail(email: email);
@@ -82,7 +80,10 @@ class _LoginScreenState extends State {
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.lightBlue[100]!, Colors.lightBlue[50]!],
+            colors: [
+              Colors.lightBlue[100]!,
+              Colors.lightBlue[50]!
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -171,9 +172,7 @@ class _LoginScreenState extends State {
                                 setState(() {});
                               },
                               child: Icon(
-                                (_showPassword)
-                                    ? Icons.visibility_off
-                                    : Icons.visibility,
+                                (_showPassword) ? Icons.visibility_off : Icons.visibility,
                                 color: Colors.black,
                               ),
                             )),
@@ -199,16 +198,9 @@ class _LoginScreenState extends State {
                         onTap: () async {
                           String? source = await SessionData.getSource();
                           if (source == 'citizen') {
-                            if (emailTextEditingController.text
-                                    .trim()
-                                    .isNotEmpty &&
-                                passwordTextEditingController.text
-                                    .trim()
-                                    .isNotEmpty) {
+                            if (emailTextEditingController.text.trim().isNotEmpty && passwordTextEditingController.text.trim().isNotEmpty) {
                               try {
-                                UserCredential userCredential =
-                                    await _firebaseAuth
-                                        .signInWithEmailAndPassword(
+                                UserCredential userCredential = await _firebaseAuth.signInWithEmailAndPassword(
                                   email: emailTextEditingController.text,
                                   password: passwordTextEditingController.text,
                                 );
@@ -218,9 +210,7 @@ class _LoginScreenState extends State {
                                 Navigator.of(context).pushReplacement(
                                   MaterialPageRoute(
                                     builder: (context) {
-                                      return HomePage(
-                                          email: userCredential.user!.email!,
-                                          loginTime: loginTime);
+                                      return HomePage(email: userCredential.user!.email!, loginTime: loginTime);
                                     },
                                   ),
                                 );
@@ -234,17 +224,10 @@ class _LoginScreenState extends State {
                                 );
                               }
                             }
-                          }else if(source == 'employee'){ 
-                            if (emailTextEditingController.text
-                                    .trim()
-                                    .isNotEmpty &&
-                                passwordTextEditingController.text
-                                    .trim()
-                                    .isNotEmpty) {
+                          } else if (source == 'employee') {
+                            if (emailTextEditingController.text.trim().isNotEmpty && passwordTextEditingController.text.trim().isNotEmpty) {
                               try {
-                                UserCredential employeeCredential =
-                                    await _firebaseAuth
-                                        .signInWithEmailAndPassword(
+                                UserCredential employeeCredential = await _firebaseAuth.signInWithEmailAndPassword(
                                   email: emailTextEditingController.text,
                                   password: passwordTextEditingController.text,
                                 );
@@ -254,9 +237,7 @@ class _LoginScreenState extends State {
                                 Navigator.of(context).pushReplacement(
                                   MaterialPageRoute(
                                     builder: (context) {
-                                      return EmployeeHomePage(
-                                          email: employeeCredential.user!.email!,
-                                          loginTime: loginTime);
+                                      return EmployeeHomePage(email: employeeCredential.user!.email!, loginTime: loginTime);
                                     },
                                   ),
                                 );
@@ -270,7 +251,6 @@ class _LoginScreenState extends State {
                                 );
                               }
                             }
-
                           }
                         },
                         child: Container(
@@ -311,16 +291,13 @@ class _LoginScreenState extends State {
                             Navigator.push(
                               // ignore: use_build_context_synchronously
                               context,
-                              MaterialPageRoute(
-                                  builder: (context) => const SignUpScreen()),
+                              MaterialPageRoute(builder: (context) => const SignUpScreen()),
                             );
                           } else if (source == 'employee') {
                             Navigator.push(
                               // ignore: use_build_context_synchronously
                               context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      const EmployeeSignUpScreen()),
+                              MaterialPageRoute(builder: (context) => const EmployeeSignUpScreen()),
                             );
                           }
                         },
@@ -376,8 +353,7 @@ class _LoginScreenState extends State {
                         height: 50,
                         width: 400,
                         decoration: BoxDecoration(
-                          border: Border.all(
-                              color: const Color.fromARGB(255, 129, 126, 126)),
+                          border: Border.all(color: const Color.fromARGB(255, 129, 126, 126)),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -394,10 +370,7 @@ class _LoginScreenState extends State {
                               ),
                               Text(
                                 "Continue with Facebook",
-                                style: GoogleFonts.quicksand(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black),
+                                style: GoogleFonts.quicksand(fontSize: 20, fontWeight: FontWeight.w600, color: Colors.black),
                               )
                             ],
                           ),
@@ -411,8 +384,7 @@ class _LoginScreenState extends State {
                         height: 50,
                         width: 400,
                         decoration: BoxDecoration(
-                          border: Border.all(
-                              color: const Color.fromARGB(255, 129, 126, 126)),
+                          border: Border.all(color: const Color.fromARGB(255, 129, 126, 126)),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -428,10 +400,7 @@ class _LoginScreenState extends State {
                               ),
                               Text(
                                 "Continue with Google",
-                                style: GoogleFonts.quicksand(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black),
+                                style: GoogleFonts.quicksand(fontSize: 20, fontWeight: FontWeight.w600, color: Colors.black),
                               )
                             ],
                           ),
@@ -445,8 +414,7 @@ class _LoginScreenState extends State {
                         height: 50,
                         width: 400,
                         decoration: BoxDecoration(
-                          border: Border.all(
-                              color: const Color.fromARGB(255, 129, 126, 126)),
+                          border: Border.all(color: const Color.fromARGB(255, 129, 126, 126)),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -462,10 +430,7 @@ class _LoginScreenState extends State {
                               ),
                               Text(
                                 "Continue with Apple",
-                                style: GoogleFonts.quicksand(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black),
+                                style: GoogleFonts.quicksand(fontSize: 20, fontWeight: FontWeight.w600, color: Colors.black),
                               )
                             ],
                           ),

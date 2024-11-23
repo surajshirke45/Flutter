@@ -64,7 +64,7 @@ class EventState extends State<Event> {
       onTap: () => _launchURL(imgData['url']!), // Call URL launcher on tap
       child: Container(
         height: 300,
-        width: 150,
+        width: 180,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           image: DecorationImage(

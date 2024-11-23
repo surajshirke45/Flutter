@@ -21,18 +21,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
   TextEditingController nameTextEditingController = TextEditingController();
   TextEditingController emailTextEditingController = TextEditingController();
   TextEditingController passwordTextEditingController = TextEditingController();
-  TextEditingController dateofBirthTextEditingController =
-      TextEditingController();
+  TextEditingController dateofBirthTextEditingController = TextEditingController();
   TextEditingController genderTextEditingController = TextEditingController();
   TextEditingController mobileTextEditingController = TextEditingController();
 
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  final bool _showPassword = false;
+  final bool _showPassword = true;
 
   @override
   Widget build(BuildContext context) {
-   
-    final List<String> genderOptions = ['Male', 'Female', 'Other'];
+    final List<String> genderOptions = [
+      'Male',
+      'Female',
+      'Other'
+    ];
 
     void showGenderSelectionDialog() {
       showDialog(
@@ -65,7 +67,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.lightBlue[100]!, Colors.lightBlue[50]!],
+            colors: [
+              Colors.lightBlue[100]!,
+              Colors.lightBlue[50]!
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -101,8 +106,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       TextField(
                         controller: nameTextEditingController,
-                        style:
-                            const TextStyle(fontSize: 18, color: Colors.black),
+                        style: const TextStyle(fontSize: 18, color: Colors.black),
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.symmetric(vertical: 10),
                           border: OutlineInputBorder(
@@ -121,8 +125,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       TextField(
                         controller: emailTextEditingController,
-                        style:
-                            const TextStyle(fontSize: 18, color: Colors.black),
+                        style: const TextStyle(fontSize: 18, color: Colors.black),
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.symmetric(vertical: 10),
                           border: OutlineInputBorder(
@@ -141,8 +144,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       TextField(
                         controller: mobileTextEditingController,
-                        style:
-                            const TextStyle(fontSize: 18, color: Colors.black),
+                        style: const TextStyle(fontSize: 18, color: Colors.black),
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.symmetric(vertical: 10),
                           border: OutlineInputBorder(
@@ -161,19 +163,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       TextField(
                         controller: passwordTextEditingController,
-                        obscureText: _showPassword, 
-                        style:
-                            const TextStyle(fontSize: 18, color: Colors.black),
+                        obscureText: _showPassword,
+                        style: const TextStyle(fontSize: 18, color: Colors.black),
                         decoration: InputDecoration(
-                            contentPadding:
-                                const EdgeInsets.symmetric(vertical: 10),
+                            contentPadding: const EdgeInsets.symmetric(vertical: 10),
                             border: const OutlineInputBorder(
                               borderSide: BorderSide(color: Colors.black),
                             ),
                             suffixIcon: Icon(
-                              (_showPassword)
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
+                              (_showPassword) ? Icons.visibility_off : Icons.visibility,
                               color: Colors.white,
                             )),
                       ),
@@ -188,8 +186,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       TextField(
                         controller: dateofBirthTextEditingController,
-                        style:
-                            const TextStyle(fontSize: 18, color: Colors.black),
+                        style: const TextStyle(fontSize: 18, color: Colors.black),
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.symmetric(vertical: 10),
                           suffixIcon: Icon(Icons.calendar_month_outlined),
@@ -203,11 +200,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             firstDate: DateTime(1950),
                             lastDate: DateTime(2025),
                           );
-                          String formattedDate =
-                              DateFormat.yMMMd().format(pickedDate!);
+                          String formattedDate = DateFormat.yMMMd().format(pickedDate!);
                           setState(() {
-                            dateofBirthTextEditingController.text =
-                                formattedDate;
+                            dateofBirthTextEditingController.text = formattedDate;
                           });
                         },
                       ),
@@ -227,8 +222,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             showGenderSelectionDialog();
                             setState(() {});
                           },
-                          style: const TextStyle(
-                              fontSize: 18, color: Colors.black),
+                          style: const TextStyle(fontSize: 18, color: Colors.black),
                           decoration: const InputDecoration(
                             contentPadding: EdgeInsets.symmetric(vertical: 10),
                             border: OutlineInputBorder(
@@ -242,63 +236,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                                builder: (context) => const LoginScreen()),
+                            MaterialPageRoute(builder: (context) => const LoginScreen()),
                           );
                         },
                         child: Center(
                           child: GestureDetector(
                             onTap: () async {
-                              if (nameTextEditingController.text
-                                      .trim()
-                                      .isNotEmpty &&
-                                  emailTextEditingController.text
-                                      .trim()
-                                      .isNotEmpty &&
-                                  passwordTextEditingController.text
-                                      .trim()
-                                      .isNotEmpty &&
-                                  dateofBirthTextEditingController.text
-                                      .trim()
-                                      .isNotEmpty &&
-                                  genderTextEditingController.text
-                                      .trim()
-                                      .isNotEmpty) {
+                              if (nameTextEditingController.text.trim().isNotEmpty && emailTextEditingController.text.trim().isNotEmpty && passwordTextEditingController.text.trim().isNotEmpty && dateofBirthTextEditingController.text.trim().isNotEmpty && genderTextEditingController.text.trim().isNotEmpty) {
                                 try {
-                                  UserCredential userCredential =
-                                      await _firebaseAuth
-                                          .createUserWithEmailAndPassword(
-                                              email: emailTextEditingController
-                                                  .text
-                                                  .trim(),
-                                              password:
-                                                  passwordTextEditingController
-                                                      .text
-                                                      .trim());
+                                  UserCredential userCredential = await _firebaseAuth.createUserWithEmailAndPassword(email: emailTextEditingController.text.trim(), password: passwordTextEditingController.text.trim());
 
                                   String userId = userCredential.user!.uid;
 
-                                  
                                   UserModel userModel = UserModel(
                                     id: userId,
                                     name: nameTextEditingController.text.trim(),
-                                    email:
-                                        emailTextEditingController.text.trim(),
-                                    mobile:
-                                        mobileTextEditingController.text.trim(),
-                                    dateOfBirth:
-                                        dateofBirthTextEditingController.text
-                                            .trim(),
-                                    gender:
-                                        genderTextEditingController.text.trim(),
+                                    email: emailTextEditingController.text.trim(),
+                                    mobile: mobileTextEditingController.text.trim(),
+                                    dateOfBirth: dateofBirthTextEditingController.text.trim(),
+                                    gender: genderTextEditingController.text.trim(),
                                   );
 
-                                 
-
-                                  await FirebaseFirestore.instance
-                                      .collection('users')
-                                      .doc(userId)
-                                      .set(userModel.toMap());
+                                  await FirebaseFirestore.instance.collection('users').doc(userId).set(userModel.toMap());
 
                                   log("User Credentials : $userCredential");
                                   // ignore: use_build_context_synchronously
@@ -310,7 +269,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   if (!context.mounted) return;
                                   Navigator.of(context).pop();
                                 } on FirebaseAuthException catch (error) {
-                                 log(error.code);
+                                  log(error.code);
                                   log("${error.message}");
 
                                   CustomSnackbar.show(
@@ -331,8 +290,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               height: 58,
                               width: 300,
                               decoration: const BoxDecoration(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(10)),
+                                borderRadius: BorderRadius.all(Radius.circular(10)),
                                 color: Colors.pink,
                               ),
                               child: Text(
