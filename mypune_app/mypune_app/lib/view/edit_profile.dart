@@ -151,15 +151,7 @@ class _EditProfileState extends State<EditProfile> {
                             setState(() {});
                           }
                         },
-                        // child: CircleAvatar(
-                        //   radius: 60,
-                        //   child: (_selectedFile == null)
-                        //       ? Image.asset("assets/images/profile.jpg")
-                        //       : Image.file(
-                        //           File(_selectedFile!.path),
-                        //           fit: BoxFit.cover,
-                        //         ),
-                        // ),
+                       
                         child: CircleAvatar(
                           radius: 60,
                           backgroundImage: (_selectedFile != null)

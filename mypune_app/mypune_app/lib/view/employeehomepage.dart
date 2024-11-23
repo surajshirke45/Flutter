@@ -7,9 +7,9 @@ import "package:flutter/material.dart";
 import "package:google_fonts/google_fonts.dart";
 import "package:mypune_app/view/Widgets/custom_nav_bar.dart";
 import "package:mypune_app/view/Widgets/employee_drawer.dart";
+import "package:mypune_app/view/Widgets/user_details_page.dart";
 import "package:mypune_app/view/forum.dart";
 import "package:mypune_app/view/manageservices.dart";
-
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,7 +73,6 @@ class _EmployeeHomePageState extends State<EmployeeHomePage> {
   @override
   void initState() {
     super.initState();
-    // _scrollController = ScrollController();
 
     greetingText = "Hello";
     imageToShow = 'assets/images/afternoon2.jpg';
@@ -102,7 +101,7 @@ class _EmployeeHomePageState extends State<EmployeeHomePage> {
 
   Future<Map<String, String>> getNAME() async {
     User? user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
+    if (user != null && user.uid.isNotEmpty) {
       DocumentSnapshot doc = await FirebaseFirestore.instance
           .collection('employee')
           .doc(user.uid)
@@ -244,7 +243,7 @@ class _EmployeeHomePageState extends State<EmployeeHomePage> {
                               ),
                             ),
                             Text(
-                              'ID : ${snapshot.data!['employeeId'] ?? 'Unknown'}', // Access employeeId from the map
+                              'ID : ${snapshot.data!['employeeId'] ?? 'Unknown'}',
                               style: GoogleFonts.quicksand(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w900,
@@ -309,45 +308,47 @@ class _EmployeeHomePageState extends State<EmployeeHomePage> {
                   itemCount: users.length,
                   itemBuilder: (context, index) {
                     final user = users[index];
-                    return Card(
-                      surfaceTintColor: Colors.grey[900],
-                      shadowColor: Colors.grey[500],
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 5),
-                      elevation: 3,
-                      child: Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'ID: ${user['id']}',
-                                style: GoogleFonts.quicksand(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                    return InkWell(
+                      onTap: () {
+                        String userId = user['id'];
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => UserDetailsPage(
+                              user: user,
+                              userId: userId,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Card(
+                        surfaceTintColor: Colors.grey[900],
+                        shadowColor: Colors.grey[500],
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        elevation: 3,
+                        child: Padding(
+                          padding: const EdgeInsets.all(10.0),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'ID: ${user['id']}',
+                                  style: GoogleFonts.quicksand(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                'Name: ${user['name']}',
-                                style: GoogleFonts.quicksand(fontSize: 16),
-                              ),
-                              Text(
-                                'Email: ${user['email']}',
-                                style: GoogleFonts.quicksand(fontSize: 16),
-                              ),
-                              Text(
-                                'Mobile: ${user['mobile']}',
-                                style: GoogleFonts.quicksand(fontSize: 16),
-                              ),
-                              Text(
-                                'DOB: ${user['dateOfBirth']}',
-                                style: GoogleFonts.quicksand(fontSize: 16),
-                              ),
-                              Text(
-                                'Gender: ${user['gender']}',
-                                style: GoogleFonts.quicksand(fontSize: 16),
-                              ),
-                            ]),
+                                Text(
+                                  'Name: ${user['name']}',
+                                  style: GoogleFonts.quicksand(fontSize: 16),
+                                ),
+                                Text(
+                                  'Mobile: ${user['mobile']}',
+                                  style: GoogleFonts.quicksand(fontSize: 16),
+                                ),
+                              ]),
+                        ),
                       ),
                     );
                   },
