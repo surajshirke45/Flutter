@@ -128,6 +128,23 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
+  // Future<Map<String, String>> getNAME() async {
+  //   User? user = FirebaseAuth.instance.currentUser;
+  //   if (user != null) {
+  //     DocumentSnapshot doc = await FirebaseFirestore.instance
+  //         .collection('users')
+  //         .doc(user.uid)
+  //         .get();
+  //     if (doc.exists) {
+  //       return {
+  //         'name': doc['name'],
+  //         'profilePic': doc['profilePic'],
+  //       };
+  //     }
+  //   }
+  //   return {'name': 'User ', 'profilePic': 'no pic'};
+  // }
+
   Future<Map<String, String>> getNAME() async {
     User? user = FirebaseAuth.instance.currentUser;
     if (user != null) {
